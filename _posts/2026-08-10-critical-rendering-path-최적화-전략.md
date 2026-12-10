@@ -1,8 +1,10 @@
 ---
 title: "[Deep Dive] Critical Rendering Path 최적화 전략"
 date: 2026-08-10 08:30:19 +0900
-categories: [개발뉴스]
+categories: [CS 딥다이브]
 tags: [CS, 심화]
+sitemap: false
+noindex: true
 ---
 
 ## 표면적 이해

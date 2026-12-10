@@ -1,8 +1,10 @@
 ---
 title: "[Deep Dive] JavaScript 클로저와 메모리 누수 패턴"
 date: 2026-07-28 09:01:41 +0900
-categories: [개발뉴스]
+categories: [CS 딥다이브]
 tags: [CS, 심화]
+sitemap: false
+noindex: true
 ---
 
 ## 표면적 이해

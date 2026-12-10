@@ -1,8 +1,10 @@
 ---
 title: "[Deep Dive] AWS S3 + CloudFront 정적 웹 호스팅 최적화"
 date: 2026-07-19 08:53:33 +0900
-categories: [개발뉴스]
+categories: [CS 딥다이브]
 tags: [CS, 심화]
+sitemap: false
+noindex: true
 ---
 
 ## 표면적 이해

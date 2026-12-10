@@ -1,8 +1,10 @@
 ---
 title: "[Deep Dive] React Server Components vs Client Components 아키텍처"
 date: 2026-06-25 08:28:36 +0900
-categories: [개발뉴스]
+categories: [CS 딥다이브]
 tags: [CS, 심화]
+sitemap: false
+noindex: true
 ---
 
 ## 표면적 이해

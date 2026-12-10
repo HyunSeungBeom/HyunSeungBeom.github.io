@@ -1,8 +1,10 @@
 ---
 title: "[Deep Dive] WeakMap, WeakSet과 가비지 컬렉션"
 date: 2026-06-22 08:32:10 +0900
-categories: [개발뉴스]
+categories: [CS 딥다이브]
 tags: [CS, 심화]
+sitemap: false
+noindex: true
 ---
 
 ## 표면적 이해

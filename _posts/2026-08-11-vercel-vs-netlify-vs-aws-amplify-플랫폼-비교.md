@@ -1,8 +1,10 @@
 ---
 title: "[Deep Dive] Vercel vs Netlify vs AWS Amplify 플랫폼 비교"
 date: 2026-08-11 08:34:18 +0900
-categories: [개발뉴스]
+categories: [CS 딥다이브]
 tags: [CS, 심화]
+sitemap: false
+noindex: true
 ---
 
 ## 표면적 이해

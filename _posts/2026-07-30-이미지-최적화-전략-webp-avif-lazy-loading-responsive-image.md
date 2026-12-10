@@ -1,8 +1,10 @@
 ---
 title: "[Deep Dive] 이미지 최적화 전략 (WebP, AVIF, Lazy Loading, Responsive Images)"
 date: 2026-07-30 08:58:55 +0900
-categories: [개발뉴스]
+categories: [CS 딥다이브]
 tags: [CS, 심화]
+sitemap: false
+noindex: true
 ---
 
 ## 표면적 이해

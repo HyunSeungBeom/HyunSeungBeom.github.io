@@ -1,8 +1,10 @@
 ---
 title: "[Deep Dive] Module Federation과 마이크로 프론트엔드"
 date: 2026-04-28 08:21:53 +0900
-categories: [개발뉴스]
+categories: [CS 딥다이브]
 tags: [CS, 심화]
+sitemap: false
+noindex: true
 ---
 
 ## 표면적 이해

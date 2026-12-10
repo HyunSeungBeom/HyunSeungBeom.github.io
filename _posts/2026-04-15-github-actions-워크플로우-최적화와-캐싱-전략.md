@@ -1,8 +1,10 @@
 ---
 title: "[Deep Dive] GitHub Actions 워크플로우 최적화와 캐싱 전략"
 date: 2026-04-15 08:19:06 +0900
-categories: [개발뉴스]
+categories: [CS 딥다이브]
 tags: [CS, 심화]
+sitemap: false
+noindex: true
 ---
 
 ## 표면적 이해

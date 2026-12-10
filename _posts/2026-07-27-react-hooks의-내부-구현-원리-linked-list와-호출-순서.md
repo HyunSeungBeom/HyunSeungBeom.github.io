@@ -1,8 +1,10 @@
 ---
 title: "[Deep Dive] React Hooks의 내부 구현 원리 (Linked List와 호출 순서)"
 date: 2026-07-27 08:58:29 +0900
-categories: [개발뉴스]
+categories: [CS 딥다이브]
 tags: [CS, 심화]
+sitemap: false
+noindex: true
 ---
 
 ## 표면적 이해

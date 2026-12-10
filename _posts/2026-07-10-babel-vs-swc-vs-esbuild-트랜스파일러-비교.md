@@ -1,8 +1,10 @@
 ---
 title: "[Deep Dive] Babel vs SWC vs esbuild 트랜스파일러 비교"
 date: 2026-07-10 09:04:33 +0900
-categories: [개발뉴스]
+categories: [CS 딥다이브]
 tags: [CS, 심화]
+sitemap: false
+noindex: true
 ---
 
 ## 표면적 이해

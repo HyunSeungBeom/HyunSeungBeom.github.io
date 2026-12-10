@@ -1,8 +1,10 @@
 ---
 title: "[Deep Dive] Kubernetes 아키텍처와 Pod 스케줄링"
 date: 2026-07-26 09:00:43 +0900
-categories: [개발뉴스]
+categories: [CS 딥다이브]
 tags: [CS, 심화]
+sitemap: false
+noindex: true
 ---
 
 ## 표면적 이해

@@ -1,0 +1,7 @@
+{%- comment -%}
+  head.html이 </head> 바로 앞에서 불러오는 자리(Chirpy 기본은 빈 파일).
+  머리말에 noindex: true가 있는 글은 검색에서 뺀다. 2026-12-10 옛 AI 딥다이브 67편에 붙였다.
+{%- endcomment -%}
+{%- if page.noindex %}
+  <meta name="robots" content="noindex">
+{%- endif %}

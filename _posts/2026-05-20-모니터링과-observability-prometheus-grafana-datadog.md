@@ -1,8 +1,10 @@
 ---
 title: "[Deep Dive] 모니터링과 Observability (Prometheus, Grafana, Datadog)"
 date: 2026-05-20 08:28:03 +0900
-categories: [개발뉴스]
+categories: [CS 딥다이브]
 tags: [CS, 심화]
+sitemap: false
+noindex: true
 ---
 
 ## 표면적 이해

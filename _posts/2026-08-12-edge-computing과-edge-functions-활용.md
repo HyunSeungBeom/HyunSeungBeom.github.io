@@ -1,8 +1,10 @@
 ---
 title: "[Deep Dive] Edge Computing과 Edge Functions 활용"
 date: 2026-08-12 08:39:10 +0900
-categories: [개발뉴스]
+categories: [CS 딥다이브]
 tags: [CS, 심화]
+sitemap: false
+noindex: true
 ---
 
 ## 표면적 이해

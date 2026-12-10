@@ -1,8 +1,10 @@
 ---
 title: "[Deep Dive] 프론트엔드 보안 취약점 (XSS, CSRF, Clickjacking)"
 date: 2026-07-04 09:03:37 +0900
-categories: [개발뉴스]
+categories: [CS 딥다이브]
 tags: [CS, 심화]
+sitemap: false
+noindex: true
 ---
 
 ## 표면적 이해

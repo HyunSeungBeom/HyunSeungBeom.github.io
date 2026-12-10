@@ -1,8 +1,10 @@
 ---
 title: "[Deep Dive] requestAnimationFrame vs setTimeout 차이와 애니메이션 최적화"
 date: 2026-07-02 08:32:17 +0900
-categories: [개발뉴스]
+categories: [CS 딥다이브]
 tags: [CS, 심화]
+sitemap: false
+noindex: true
 ---
 
 ## 표면적 이해

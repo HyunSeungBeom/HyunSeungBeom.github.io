@@ -1,8 +1,10 @@
 ---
 title: "[Deep Dive] Playwright vs Cypress E2E 테스트 비교"
 date: 2026-08-06 08:59:18 +0900
-categories: [개발뉴스]
+categories: [CS 딥다이브]
 tags: [CS, 심화]
+sitemap: false
+noindex: true
 ---
 
 ## 표면적 이해

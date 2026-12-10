@@ -1,8 +1,10 @@
 ---
 title: "[Deep Dive] TypeScript 컴파일러 동작 원리와 Declaration Files"
 date: 2026-08-14 08:40:02 +0900
-categories: [개발뉴스]
+categories: [CS 딥다이브]
 tags: [CS, 심화]
+sitemap: false
+noindex: true
 ---
 
 ## 표면적 이해

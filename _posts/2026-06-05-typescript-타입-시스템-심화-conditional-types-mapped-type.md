@@ -1,8 +1,10 @@
 ---
 title: "[Deep Dive] TypeScript 타입 시스템 심화 (Conditional Types, Mapped Types, Template Literal Types)"
 date: 2026-06-05 08:29:04 +0900
-categories: [개발뉴스]
+categories: [CS 딥다이브]
 tags: [CS, 심화]
+sitemap: false
+noindex: true
 ---
 
 ## 표 이해

@@ -1,8 +1,10 @@
 ---
 title: "[Deep Dive] 브라우저 캐싱 전략 (Memory Cache, Disk Cache, Service Worker Cache)"
 date: 2026-08-04 09:08:18 +0900
-categories: [개발뉴스]
+categories: [CS 딥다이브]
 tags: [CS, 심화]
+sitemap: false
+noindex: true
 ---
 
 ## 표면적 이해

@@ -1,8 +1,10 @@
 ---
 title: "[Deep Dive] Visual Regression Testing 구축"
 date: 2026-07-29 08:57:24 +0900
-categories: [개발뉴스]
+categories: [CS 딥다이브]
 tags: [CS, 심화]
+sitemap: false
+noindex: true
 ---
 
 ## 표면적 이해

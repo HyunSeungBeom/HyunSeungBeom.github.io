@@ -1,8 +1,10 @@
 ---
 title: "[Deep Dive] JavaScript 이벤트 루프와 마이크로태스크 큐"
 date: 2026-08-15 08:20:12 +0900
-categories: [개발뉴스]
+categories: [CS 딥다이브]
 tags: [CS, 심화]
+sitemap: false
+noindex: true
 ---
 
 ## 표면적 이해

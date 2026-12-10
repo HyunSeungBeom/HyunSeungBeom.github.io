@@ -1,8 +1,10 @@
 ---
 title: "[Deep Dive] 로그 수집과 분석 (ELK Stack, Loki)"
 date: 2026-05-08 08:21:21 +0900
-categories: [개발뉴스]
+categories: [CS 딥다이브]
 tags: [CS, 심화]
+sitemap: false
+noindex: true
 ---
 
 ## 표면적 이해

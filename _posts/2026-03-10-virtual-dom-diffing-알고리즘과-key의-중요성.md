@@ -1,8 +1,10 @@
 ---
 title: "[Deep Dive] Virtual DOM Diffing 알고리즘과 Key의 중요성"
 date: 2026-03-10 08:09:01 +0900
-categories: [개발뉴스]
+categories: [CS 딥다이브]
 tags: [CS, 심화]
+sitemap: false
+noindex: true
 ---
 
 ## 표면적 이해

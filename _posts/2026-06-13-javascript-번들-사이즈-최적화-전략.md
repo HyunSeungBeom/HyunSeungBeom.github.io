@@ -1,8 +1,10 @@
 ---
 title: "[Deep Dive] JavaScript 번들 사이즈 최적화 전략"
 date: 2026-06-13 08:33:49 +0900
-categories: [개발뉴스]
+categories: [CS 딥다이브]
 tags: [CS, 심화]
+sitemap: false
+noindex: true
 ---
 
 ## 표면적 이해

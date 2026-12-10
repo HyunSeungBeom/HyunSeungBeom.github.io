@@ -1,8 +1,10 @@
 ---
 title: "[Deep Dive] JWT vs Session 인증 방식 비교"
 date: 2026-01-31 08:08:55 +0900
-categories: [개발뉴스]
+categories: [CS 딥다이브]
 tags: [CS, 심화]
+sitemap: false
+noindex: true
 ---
 
 ## 표면적 이해

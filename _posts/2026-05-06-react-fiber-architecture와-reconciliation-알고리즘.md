@@ -1,8 +1,10 @@
 ---
 title: "[Deep Dive] React Fiber Architecture와 Reconciliation 알고리즘"
 date: 2026-05-06 08:21:02 +0900
-categories: [개발뉴스]
+categories: [CS 딥다이브]
 tags: [CS, 심화]
+sitemap: false
+noindex: true
 ---
 
 ## 표면적 이해

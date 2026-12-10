@@ -1,8 +1,10 @@
 ---
 title: "[Deep Dive] 프론트엔드 테스트 전략 (Unit, Integration, E2E)"
 date: 2026-06-23 08:33:05 +0900
-categories: [개발뉴스]
+categories: [CS 딥다이브]
 tags: [CS, 심화]
+sitemap: false
+noindex: true
 ---
 
 ## 표면적 이해

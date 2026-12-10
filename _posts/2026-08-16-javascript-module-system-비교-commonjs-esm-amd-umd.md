@@ -1,8 +1,10 @@
 ---
 title: "[Deep Dive] JavaScript Module System 비교 (CommonJS, ESM, AMD, UMD)"
 date: 2026-08-16 08:19:26 +0900
-categories: [개발뉴스]
+categories: [CS 딥다이브]
 tags: [CS, 심화]
+sitemap: false
+noindex: true
 ---
 
 ## 표면적 이해

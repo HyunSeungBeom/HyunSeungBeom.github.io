@@ -1,8 +1,10 @@
 ---
 title: "[Deep Dive] React Fiber Architecture와 Reconciliation"
 date: 2026-01-16 10:00:00 +0900
-categories: [개발뉴스]
+categories: [CS 딥다이브]
 tags: [React, 심화]
+sitemap: false
+noindex: true
 ---
 
 ## TL;DR

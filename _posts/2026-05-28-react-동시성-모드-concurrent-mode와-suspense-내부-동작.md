@@ -1,8 +1,10 @@
 ---
 title: "[Deep Dive] React 동시성 모드 (Concurrent Mode)와 Suspense 내부 동작"
 date: 2026-05-28 08:30:29 +0900
-categories: [개발뉴스]
+categories: [CS 딥다이브]
 tags: [CS, 심화]
+sitemap: false
+noindex: true
 ---
 
 ## 표면적 이해

@@ -1,8 +1,10 @@
 ---
 title: "[Deep Dive] Content Security Policy (CSP) 설정과 활용"
 date: 2026-06-12 08:34:26 +0900
-categories: [개발뉴스]
+categories: [CS 딥다이브]
 tags: [CS, 심화]
+sitemap: false
+noindex: true
 ---
 
 ## 표면적 이해

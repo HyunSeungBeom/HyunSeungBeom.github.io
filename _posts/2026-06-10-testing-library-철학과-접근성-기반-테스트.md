@@ -1,8 +1,10 @@
 ---
 title: "[Deep Dive] Testing Library 철학과 접근성 기반 테스트"
 date: 2026-06-10 08:31:09 +0900
-categories: [개발뉴스]
+categories: [CS 딥다이브]
 tags: [CS, 심화]
+sitemap: false
+noindex: true
 ---
 
 ## 표면적 이해
