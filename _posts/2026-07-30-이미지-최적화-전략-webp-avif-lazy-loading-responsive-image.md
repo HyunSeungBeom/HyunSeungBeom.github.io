@@ -5,6 +5,7 @@ categories: [CS 딥다이브]
 tags: [CS, 심화]
 sitemap: false
 noindex: true
+hidden: true
 ---
 
 ## 표면적 이해

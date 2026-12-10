@@ -1,0 +1,28 @@
+{%- comment -%}
+  홈 첫 화면 소개. 가장 최근 일간 개발뉴스(주소가 /posts/dev-news-…)의 1위 도구를 보여 준다.
+  제목은 'hindsight, …· 12/10 fork 1위' 또는 'hindsight · 12/10 fork 1위' 꼴이라 맨 앞 이름만 꺼낸다.
+{%- endcomment -%}
+{%- assign news = site.categories['개발뉴스'] | where_exp: 'post', "post.url contains '/posts/dev-news-'" | first -%}
+{%- assign notes_url = '개발노트' | slugify | url_encode | prepend: '/categories/' | append: '/' -%}
+{%- assign archive_url = 'CS 딥다이브' | slugify | url_encode | prepend: '/categories/' | append: '/' -%}
+<section class="sb-hero" aria-label="블로그 소개">
+  <p class="sb-hero-eyebrow">매일 아침 올라오는 개발뉴스</p>
+  {%- if news %}
+    {%- assign tool = news.title | split: ',' | first | split: ' · ' | first | strip %}
+    <h2 class="sb-hero-title">
+      {{ news.date | date: '%-m월 %-d일' }} GitHub에서 가장 많이 fork된 AI 도구는
+      <a href="{{ news.url | relative_url }}">{{ tool }}</a>입니다
+    </h2>
+  {%- else %}
+    <h2 class="sb-hero-title">GitHub에서 많이 fork된 AI 도구를 매일 정리합니다</h2>
+  {%- endif %}
+  <p class="sb-hero-desc">지난 24시간 새 fork 순위와 왜 fork하는지, 그날 읽을 만한 개발 기사를 정리합니다.</p>
+  <div class="sb-hero-links">
+    {%- if news %}
+      <a class="primary" href="{{ news.url | relative_url }}">최신 개발뉴스</a>
+    {%- endif %}
+    <a href="{{ notes_url | relative_url }}">개발노트</a>
+    <a href="{{ archive_url | relative_url }}">CS 딥다이브</a>
+    <a href="{{ '/posts/welcome/' | relative_url }}">소개</a>
+  </div>
+</section>

@@ -145,6 +145,15 @@ analytics:
 | 수동 게시물 작성 | `_posts/YYYY-MM-DD-제목.md` 파일 생성 |
 | 워크플로우 수정 | `.github/workflows/` |
 | 프로필 이미지 변경 | `assets/img/avatar.png` 교체 |
+| 색·글꼴·카드·개발뉴스 표 스타일 | `assets/css/custom.css` (색은 맨 위 `--sb-*` 변수, 라이트·다크 따로) |
+| 홈 첫 화면 소개 | `_includes/home-hero.html` (최신 개발뉴스 1위를 자동으로 보여 줌) |
+| 사이드바 발행 표시·카테고리 바로가기 | `_includes/sidebar.html` |
+| 홈 목록에서 숨길 글 | 머리말에 `hidden: true` (카테고리·태그에는 남음) |
+
+### 테마를 덮어쓴 파일 (2026-12-10, Chirpy v7.6.0 기준)
+- `_layouts/home.html`, `_includes/sidebar.html`, `_includes/update-list.html`, `_includes/trending-tags.html`는 테마 원본을 복사해 고쳤다. 고친 곳에는 "테마 원본(v7.6.0)에 더한 부분" 주석이 있다.
+- `_includes/head.html`은 그 전부터 덮어쓰고 있었고, Pretendard 글꼴 줄을 더했다.
+- Gemfile이 `~> 7.4`라 CI는 7.x 최신판을 받는다. 테마가 올라가면 이 파일들을 새 원본과 비교해 고친 곳만 옮긴다.
 
 ---
 
