@@ -116,8 +116,8 @@ body { -webkit-font-smoothing: antialiased; letter-spacing: -0.005em; }
 h1, h2, h3, h4, .card-title, .site-title { letter-spacing: -0.025em; }
 
 /* 2. 검색 창 -------------------------------------------------------------- */
+/* 상단바 전체를 15px 내린다. 안쪽(#topbar)만 더 내리면 검색창이 상단바 밖으로 튀어나와 본문과 겹친다 */
 #topbar-wrapper { margin-top: 15px !important; }
-#topbar { margin-top: 10px !important; }
 #search-input {
   min-width: 280px !important;
   width: 100% !important;
@@ -176,6 +176,10 @@ h1, h2, h3, h4, .card-title, .site-title { letter-spacing: -0.025em; }
 .sb-hero {
   margin: 0.5rem 0 1.75rem; padding: 1.75rem 1.75rem 1.5rem; border-radius: 18px;
   background: var(--sb-hero-bg); border: 1px solid var(--sb-hero-border);
+}
+/* 검색창이 상단바에 보이는 폭(850px 이상)에서는 검색창과 24px 띄운다 */
+@media (min-width: 850px) {
+  .sb-hero { margin-top: 1.5rem; }
 }
 .sb-hero-eyebrow { margin: 0 0 0.5rem; color: var(--sb-accent); font-weight: 700; font-size: 0.85rem; letter-spacing: 0.02em; }
 .sb-hero-title { margin: 0 0 0.5rem; font-size: 1.45rem; font-weight: 800; line-height: 1.45; color: var(--sb-strong); }
