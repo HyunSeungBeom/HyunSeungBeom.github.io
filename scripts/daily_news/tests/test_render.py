@@ -78,8 +78,13 @@ def test_post_with_summaries_history_and_links():
     assert ('description: "12월 10일 하루 fork 증가 1위는 hindsightai/hindsight(+341)입니다. '
             '2위 AI 도구와 개발 기사 2개를 함께 정리했습니다."') in post
     assert '  alt: "hindsightai/hindsight 저장소 미리보기"' in post
-    assert "| 1 | [hindsightai/hindsight](https://github.com/hindsightai/hindsight) | +341 | 68,361 | Python | 3위 |" in post
-    assert "| 2 | [magnitudedev/magnitude](https://github.com/magnitudedev/magnitude) | +150 | 68,361 | Python | 새로 |" in post
+    assert '| <span class="rank">1</span> | [hindsightai/hindsight](https://github.com/hindsightai/hindsight) | +341 | 68,361 | Python | 3위 |' in post
+    assert '| <span class="rank">2</span> | [magnitudedev/magnitude](https://github.com/magnitudedev/magnitude) | +150 | 68,361 | Python | 새로 |' in post
+    assert "| 새로 |\n{: .rank-table}\n" in post
+    assert '<div class="repo-card" markdown="1">\n\n### 1. [hindsightai/hindsight]' in post
+    assert "### GeekNews\n{: .source .geeknews}\n" in post and "### Hacker News\n{: .source .hn}\n" in post
+    assert post.count("{: .articles}") == 2
+    assert '<div class="data-note" markdown="1">\n\n#### 데이터 기준' in post
     assert "- **왜 fork하나**: 직접 고쳐 쓰려는 사람이 많습니다." in post
     assert "- **주의할 점**: 라이선스가 표시되지 않아 가져다 쓰기 전에 확인이 필요합니다." in post
     assert "[README](https://github.com/hindsightai/hindsight#readme)" in post
@@ -116,6 +121,7 @@ def test_weekly_digest():
     })
     assert 'title: "지난주 가장 많이 fork된 AI 도구 1개 · 12/7~12/13"' in post
     assert "<!-- 이번 주 한마디" in post and "\n-->\n" in post
-    assert "| 1 | [hindsightai/hindsight](https://github.com/hindsightai/hindsight) | +1,200 | 4일 | 70,000 |" in post
+    assert '| <span class="rank">1</span> | [hindsightai/hindsight](https://github.com/hindsightai/hindsight) | +1,200 | 4일 | 70,000 |\n{: .rank-table}' in post
+    assert '<div class="data-note" markdown="1">' in post
     assert "- 12/10(목) hindsight +345 · [그날 글](/posts/dev-news-20261210/)" in post
     assert "- 기간: 2026-12-07 ~ 2026-12-13, 기록이 있는 날 4일" in post

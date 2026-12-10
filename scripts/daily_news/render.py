@@ -11,6 +11,7 @@ from datetime import date
 from urllib.parse import quote
 
 HOW_URL = "/posts/welcome/#how-dev-news-is-made"
+RANK = '<span class="rank">{}</span>'  # 순위 배지(custom.css .rank-table)
 WEEKDAYS = "월화수목금토일"
 MD_SPECIALS = re.compile(r"([\\`*_\[\]])")
 NOT_IN_TITLE = re.compile("[<>\"`\\[\\]{}|\U0001F000-\U0001FFFF☀-➿]")
@@ -151,13 +152,13 @@ def ranking(ctx):
         "|:---:|:---|---:|---:|:---|" + (":---:|" if prev is not None else ""),
     ]
     for i, repo in enumerate(ctx["top"], 1):
-        row = (f"| {i} | {link(repo['name'], 'https://github.com/' + repo['name'])} | {fork_count(repo)} "
+        row = (f"| {RANK.format(i)} | {link(repo['name'], 'https://github.com/' + repo['name'])} | {fork_count(repo)} "
                f"| {repo['stars']:,} | {md(repo['language'] or '-')} |")
         if prev is not None:
             rank = prev.get(repo["name"].lower())
             row += f" {f'{rank}위' if rank else '새로'} |"
         rows.append(row)
-    return rows + [""]
+    return rows + ["{: .rank-table}", ""]
 
 
 def why_section(ctx):
@@ -166,7 +167,7 @@ def why_section(ctx):
         lines += ["> 오늘은 요약 모델을 쓰지 못해 저장소 설명과 지표만 싣습니다.", "{: .prompt-warning }", ""]
     for i, repo in enumerate(ctx["top"][: ctx["why_n"]], 1):
         url = f"https://github.com/{repo['name']}"
-        lines += [f"### {i}. {link(repo['name'], url)}", ""]
+        lines += ['<div class="repo-card" markdown="1">', "", f"### {i}. {link(repo['name'], url)}", ""]
         why = ctx["why"].get(repo["name"])
         if why:
             lines += [f"- **무엇인가**: {md(why['what'])}",
@@ -180,7 +181,7 @@ def why_section(ctx):
             if notes:
                 lines.append(f"- **주의할 점**: {' '.join(notes)}")
             lines += ["", f"지표: {signal_text(signals)} · {link('README', url + '#readme')}"]
-        lines.append("")
+        lines += ["", "</div>", ""]
     return lines
 
 
@@ -188,19 +189,20 @@ def articles(ctx):
     lines = ["## 오늘의 개발 기사", ""]
     if not ctx["geeknews"] and not ctx["hn"]:
         return lines + ["> 오늘은 기사를 읽지 못했습니다.", "{: .prompt-warning }", ""]
+    # 제목 아래·목록 아래의 {: ...}는 kramdown이 그 블록에 붙이는 클래스(custom.css의 출처 꼬리표)
     if ctx["geeknews"]:
-        lines += ["### GeekNews", ""]
+        lines += ["### GeekNews", "{: .source .geeknews}", ""]
         for it in ctx["geeknews"]:
             summary = f": {md(it['summary'])}" if it.get("summary") else ""
             lines.append(f"- {link(it['title'], it['url'])}{summary}")
-        lines.append("")
+        lines += ["{: .articles}", ""]
     if ctx["hn"]:
-        lines += ["### Hacker News", ""]
+        lines += ["### Hacker News", "{: .source .hn}", ""]
         for it in ctx["hn"]:
             summary = f": {md(it['summary'])}" if it.get("summary") else ""
             meta = f"{it['points']:,}점 · 댓글 {it['comments']:,}개 · {link('토론', it['discussion'])}"
             lines.append(f"- {link(it.get('title_ko') or it['title'], it['url'])}{summary} ({meta})")
-        lines.append("")
+        lines += ["{: .articles}", ""]
     return lines
 
 
@@ -223,7 +225,7 @@ def footer(ctx):
     else:
         how = "오늘은 요약 모델을 쓰지 못해 설명 문장 없이 숫자와 링크만 실었습니다."
     return [
-        "---",
+        '<div class="data-note" markdown="1">',
         "",
         "#### 데이터 기준",
         "",
@@ -234,6 +236,8 @@ def footer(ctx):
         "저장소마다 1,000개까지 세고, 넘으면 1,000+로 적습니다.",
         f"- 후보: GitHub 트렌딩과 검색에서 모은 저장소 {ctx['candidates']}개 가운데 "
         f"AI 도구 {ctx['ai_count']}개의 fork를 셌습니다.",
+        "",
+        "</div>",
         "",
     ]
 
@@ -271,15 +275,15 @@ def render_weekly(ctx):
         "|:---:|:---|---:|:---:|---:|",
     ]
     for i, repo in enumerate(totals, 1):
-        lines.append(f"| {i} | {link(repo['name'], 'https://github.com/' + repo['name'])} "
+        lines.append(f"| {RANK.format(i)} | {link(repo['name'], 'https://github.com/' + repo['name'])} "
                      f"| {fork_count(repo, 'forks_week')} | {repo['days_top5']}일 | {repo['stars']:,} |")
-    lines += ["", "## 날마다 1위", ""]
+    lines += ["{: .rank-table}", "", "## 날마다 1위", ""]
     for day in ctx["leaders"]:
         text = f"{day_label(day['date'])} {md(short(day['name']))} {fork_count(day)}"
         lines.append(f"- {text}" + (f" · [그날 글]({day['url']})" if day["url"] else ""))
     lines += [
         "",
-        "---",
+        '<div class="data-note" markdown="1">',
         "",
         "#### 데이터 기준",
         "",
@@ -287,6 +291,8 @@ def render_weekly(ctx):
         "- 7일 새 fork: 날마다 센 '24시간 새 fork'를 더한 값입니다. 실행 시각이 날마다 조금씩 달라 "
         "실제 7일 합과 조금 다를 수 있습니다.",
         f"- 이 글은 매일 남긴 기록으로 자동으로 만들고, '이번 주 한마디'만 직접 씁니다. [만드는 방법]({HOW_URL})",
+        "",
+        "</div>",
         "",
     ]
     return "\n".join(lines)

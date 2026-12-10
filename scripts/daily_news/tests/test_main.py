@@ -82,7 +82,7 @@ def test_monday_adds_weekly_digest_when_enough_days(monkeypatch, tmp_path):
     assert main.run(tmp_path, args(tmp_path), MONDAY) == 0
     weekly = (tmp_path / "_posts" / "2026-12-14-weekly-20261214.md").read_text(encoding="utf-8")
     assert 'title: "지난주 가장 많이 fork된 AI 도구 2개 · 12/7~12/13"' in weekly
-    assert "| 1 | [o/r](https://github.com/o/r) | +30 | 3일 | 10 |" in weekly
+    assert '| <span class="rank">1</span> | [o/r](https://github.com/o/r) | +30 | 3일 | 10 |' in weekly
     assert (tmp_path / "_posts" / "2026-12-14-dev-news-20261214.md").exists()
 
 
