@@ -1,0 +1,140 @@
+name: Daily Dev News
+
+on:
+  schedule:
+    # 매일 06:17 KST = 21:17 UTC(전날). 정각은 예약이 몰려 몇 시간씩 밀리므로 피하고,
+    # 옛 기록에서 시작이 중앙값 98분 늦었으니 아침에 읽히도록 일찍 잡는다
+    - cron: '17 21 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: '커밋·배포 없이 글만 artifact로 남긴다'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+  issues: write
+
+# pages-deploy.yml과 같은 그룹. 배포가 서로 끊지 않도록 기다렸다가 차례로 돈다
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  generate-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
+
+      - name: Generate dev news post
+        id: generate
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python -m scripts.daily_news ${{ inputs.dry_run && '--dry-run' || '' }}
+
+      # 월요일에 주간 묶음만 만들고 그날 글이 실패해도 묶음은 커밋한다. 배포는 다음 성공 때 같이 된다
+      - name: Commit and push
+        id: commit
+        if: ${{ !cancelled() && !inputs.dry_run && steps.generate.outputs.post_written == 'true' }}
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          mkdir -p data/trends  # 순위 수집이 처음부터 실패한 날에도 add가 깨지지 않게
+          git add _posts/ data/trends/
+          git commit -m "Daily Dev News: $(TZ='Asia/Seoul' date +'%Y-%m-%d')"
+          git pull --rebase origin main
+          git push
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
+
+      # GITHUB_TOKEN으로 한 push는 pages-deploy.yml을 깨우지 않아서 여기서 바로 배포한다
+      - name: Setup Pages
+        id: pages
+        if: ${{ steps.commit.outputs.pushed == 'true' }}
+        uses: actions/configure-pages@v6
+
+      - name: Setup Ruby
+        if: ${{ steps.commit.outputs.pushed == 'true' || inputs.dry_run }}
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: 3.3
+          bundler-cache: true
+
+      # dry run도 새 글을 넣고 사이트를 빌드해 본다(배포는 안 함). 빌드된 글 HTML도 artifact에 담는다
+      - name: Build check (dry run)
+        if: ${{ inputs.dry_run }}
+        run: |
+          cp dry-run-output/*.md _posts/
+          bundle exec jekyll b
+          for f in dry-run-output/*.md; do
+            slug=$(basename "$f" .md | cut -d- -f4-)
+            cp -r "_site/posts/$slug" "dry-run-output/site-$slug"
+          done
+        env:
+          JEKYLL_ENV: "production"
+
+      - name: Upload dry-run output
+        if: ${{ inputs.dry_run }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: dev-news-dry-run
+          path: dry-run-output/
+
+      - name: Build site
+        if: ${{ steps.commit.outputs.pushed == 'true' }}
+        run: bundle exec jekyll b -d "_site${{ steps.pages.outputs.base_path }}"
+        env:
+          JEKYLL_ENV: "production"
+
+      - name: Upload site artifact
+        if: ${{ steps.commit.outputs.pushed == 'true' }}
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: "_site${{ steps.pages.outputs.base_path }}"
+
+      - name: Deploy to GitHub Pages
+        if: ${{ steps.commit.outputs.pushed == 'true' }}
+        uses: actions/deploy-pages@v5
+
+      # 실패가 쌓여도 모르고 지나가지 않도록 이슈 하나에 실행 링크를 남긴다
+      - name: Report failure
+        if: ${{ failure() && !inputs.dry_run }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          title="개발뉴스 자동 글 실패"
+          number=$(gh issue list --state open --search "\"$title\" in:title" --json number --jq '.[0].number')
+          body="$(TZ='Asia/Seoul' date +'%Y-%m-%d %H:%M') KST 실행이 실패했습니다. 로그: $RUN_URL"
+          if [ -n "$number" ]; then
+            gh issue comment "$number" --body "$body"
+          else
+            gh issue create --title "$title" --body "$body"
+          fi
+
+      - name: Close failure issue
+        if: ${{ success() && !inputs.dry_run }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          number=$(gh issue list --state open --search '"개발뉴스 자동 글 실패" in:title' --json number --jq '.[0].number')
+          if [ -n "$number" ]; then
+            gh issue close "$number" --comment "다시 올라가기 시작했습니다. 로그: $RUN_URL"
+          fi

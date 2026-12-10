@@ -1,0 +1,65 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns='http://www.w3.org/2005/Atom'>
+<title>GeekNews - 개발/기술/스타트업 뉴스 서비스</title>
+<subtitle>개발 뉴스, 기술 관련 새소식, 스타트업 정보와 노하우, 세상의 재미난 것들을 좋아하는 사람들을 위한 뉴스 사이트. 이메일 뉴스레터/X(Twitter)/Slack용 봇으로 구독 가능</subtitle>
+<link rel='alternate' type='text/html' href='https://news.hada.io' />
+<link rel='self' type='application/atom+xml' href='https://feeds.feedburner.com/geeknews-feed' />
+<id>https://news.hada.io/rss/news</id>
+<author>
+<name>GeekNews</name>
+<email>news@hada.io</email>
+<uri>https://news.hada.io</uri>
+</author>
+<updated>2026-12-10T08:32:25+09:00</updated>
+<icon>https://social.news.hada.io/favicon.png</icon>
+<logo>https://social.news.hada.io/WideLogo500.png</logo>
+<category term='technology'/>
+<entry>
+  <title><![CDATA[오클랜드, 교실에 공기청정기 설치한 뒤 학생 결석 줄어]]></title>
+  <link rel='alternate' type='text/html' href='https://news.hada.io/topic?id=38701&amp;utm_source=geeknews&amp;utm_medium=rss&amp;utm_campaign=news' />
+  <id>https://news.hada.io/topic?id=38701</id>
+  <updated>2026-12-10T08:32:25+09:00</updated>
+  <published>2026-12-10T08:32:25+09:00</published>
+  <author>
+    <name>neo</name>
+    <uri>https://news.hada.io/user/neo</uri>
+  </author>
+  <content type='html' xml:lang='ko'><![CDATA[<div><ul><li>오클랜드 학교 4곳을 비교한 연구에서 <strong>공기청정기를 설치한 2곳</strong>은 미설치 대조 학교보다 공기 중 세균이 적고 질병 관련 결석도 적었음</li><li>2025년 1~2월 <strong>7주간</strong> 학교를 두 쌍으로 나누어 비교했으며, 각 쌍의 한 학교에 플러그인 방식의 플라스마 공기청정기를 설치함</li><li>설치 학교의 공기 중 세균은 대조 학교보다 평균 <strong>41%, 22% 적었으며</strong>, 감염 위험을 추정한 모델에서도 설치 학교의 위험이 더 낮았음</li><li>설치 학교의 질병 관련 결석은 <strong>전년 같은 기간과 거의 비슷한 수준</strong>을 유지한 반면, 미설치 학교에서는 증가함</li><li>오클랜드 통합교육구는 연구 </li></ul></div>…]]></content>
+</entry>
+<entry>
+  <title><![CDATA[Olo - BeOS의 정신을 이어받은 Linux 데스크톱 환경]]></title>
+  <link rel='alternate' type='text/html' href='https://news.hada.io/topic?id=38700&amp;utm_source=geeknews&amp;utm_medium=rss&amp;utm_campaign=news' />
+  <id>https://news.hada.io/topic?id=38700</id>
+  <updated>2026-12-10T08:25:05+09:00</updated>
+  <published>2026-12-10T08:25:05+09:00</published>
+  <author>
+    <name>xguru</name>
+    <uri>https://news.hada.io/user/xguru</uri>
+  </author>
+  <content type='html' xml:lang='ko'><![CDATA[<div><ul><li><strong>Olo는 BeOS의 노란 창 탭과 Deskbar를 살린 Linux 데스크톱 환경</strong>임. Wayland 컴포지터부터 기본 앱까지 Rust로 만들었으며, 7가지 창 타일링 배치와 창을 열어둔 채 업그레이드하는 기능을 지원함</li><li><strong>에이전트는 사용자와 별도의 데스크톱에서 작업</strong>함. 버튼과 입력란을 이름으로 찾아 조작하고, 사용자는 작업을 실시간으로 보거나 직접 제어권을 넘겨받을 수 있음</li><li><strong>Olo Agent Armada</strong>는 로컬이나 원격 Linux 호스트에서 Claude Code, Codex, Antigravity, Pi 세션을 한곳에서 관리하고, 자리를 비워도 작업을 계속 실행함. Olo를 설치하지 않아도 <strong>Linux Wayland용 AppImage</strong>로 실행할 수 있음.</li></ul></div>…]]></content>
+</entry>
+<entry>
+  <title><![CDATA[SwiftCrossUI - SwiftUI 스타일로 여러 플랫폼의 네이티브 앱을 만드는 Swift 프레임워크]]></title>
+  <link rel='alternate' type='text/html' href='https://news.hada.io/topic?id=38698&amp;utm_source=geeknews&amp;utm_medium=rss&amp;utm_campaign=news' />
+  <id>https://news.hada.io/topic?id=38698</id>
+  <updated>2026-12-10T07:37:09+09:00</updated>
+  <published>2026-12-10T07:37:09+09:00</published>
+  <author>
+    <name>neo</name>
+    <uri>https://news.hada.io/user/neo</uri>
+  </author>
+  <content type='html' xml:lang='ko'><![CDATA[<div><ul><li><strong>SwiftCrossUI</strong>는 UI를 한 번 작성해 macOS, Linux, Windows, iOS, Android, tvOS에서 실행할 수 있는 Swift 기반 네이티브 앱 프레임워크임</li><li><strong>SwiftUI와 같은 핵심 패턴</strong>을 사용하지만 그대로 교체할 수 있는 대체재는 아니며, 모든 SwiftUI API를 지원하지는 않음</li><li>같은 Swift UI 코드를 <strong>macOS에서는 AppKit, Windows에서는 WinUI 3, Linux에서는 GTK 4</strong>로 렌더링함. iOS와 tvOS는 UIKit, Android는 Android Views를 사용함</li><li><strong><a href="https://github.com/moreSwift/swift-cross-ui/tree/main/Examples/Sources/MusicPlayerExample">음악 플레이어 예제</a></strong> 에서 같은 코드로 만든 재생 목록과 분할 화면이 운영체제마다 어떻게 표시되는지 볼 수 있음.</li></ul><hr><h2>Sw</h2></div>…]]></content>
+</entry>
+<entry>
+  <title><![CDATA[유럽의 미국 기술 경계감 커지며 LibreOffice 다운로드와 기부 급증]]></title>
+  <link rel='alternate' type='text/html' href='https://news.hada.io/topic?id=38697&amp;utm_source=geeknews&amp;utm_medium=rss&amp;utm_campaign=news' />
+  <id>https://news.hada.io/topic?id=38697</id>
+  <updated>2026-12-10T07:34:09+09:00</updated>
+  <published>2026-12-10T07:34:09+09:00</published>
+  <author>
+    <name>neo</name>
+    <uri>https://news.hada.io/user/neo</uri>
+  </author>
+  <content type='html' xml:lang='ko'><![CDATA[<div><ul><li><strong>디지털 주권</strong>에 대한 관심이 높아지면서 자유 오픈소스 오피스 제품군 <strong>LibreOffice</strong>의 다운로드와 기부가 수년간의 완만한 증가세에서 급증세로 전환됨</li><li>월간 다운로드는 2026년 7~8월 약 400만 건에서 11월 약 600만 건으로 늘었으며, <strong>9~11월 다운로드는 6~8월 대비 45% 이상 증가</strong>함</li><li>미국의 관세 위협과 군사 행동 등으로 미국 기술 의존에 대한 우려가 커지면서, 유럽과 다른 지역의 구매자들이 <strong>신뢰할 수 있는 현지 대안</strong>을 찾는 움직임이 빨라짐</li><li><strong>오스트리아군, 독일 Schleswig-Holstein주</strong>를 비롯해 프랑스, 스페인, 이탈리아의 공공 부문</li></ul></div>…]]></content>
+</entry>
+</feed>

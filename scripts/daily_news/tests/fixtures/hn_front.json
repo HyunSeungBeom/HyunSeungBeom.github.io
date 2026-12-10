@@ -1,0 +1,58 @@
+{
+ "hits": [
+  {
+   "objectID": "50822944",
+   "title": "Why are we taking AI executives seriously?",
+   "url": null,
+   "points": 727,
+   "num_comments": 689,
+   "created_at": "2026-12-09T14:23:33Z",
+   "created_at_i": 1796826213
+  },
+  {
+   "objectID": "50826306",
+   "title": "The internet needs new locks. Don't let NSA pick them",
+   "url": "https://soghoian.net/blog/internet-needs-new-locks/",
+   "points": 709,
+   "num_comments": 245,
+   "created_at": "2026-12-09T18:16:47Z",
+   "created_at_i": 1796840207
+  },
+  {
+   "objectID": "50826766",
+   "title": "Dario Amodei approved torrenting 5M books from LibGen, lawsuit filings say",
+   "url": "https://twitter.com/i/trending/2130681329087906197",
+   "points": 607,
+   "num_comments": 283,
+   "created_at": "2026-12-09T18:43:50Z",
+   "created_at_i": 1796841830
+  },
+  {
+   "objectID": "50823377",
+   "title": "Theta – A foundation model trained on neural network weights directly",
+   "url": "https://weightspacelabs.ai/theta/",
+   "points": 478,
+   "num_comments": 160,
+   "created_at": "2026-12-09T14:59:58Z",
+   "created_at_i": 1796828398
+  },
+  {
+   "objectID": "50825254",
+   "title": "HashiCorp has identified unauthorized access to HCP Terraform",
+   "url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-9-2026/78844",
+   "points": 395,
+   "num_comments": 139,
+   "created_at": "2026-12-09T17:01:47Z",
+   "created_at_i": 1796835707
+  },
+  {
+   "objectID": "50827884",
+   "title": "LibreOffice downloads and donations surge as Europe grows wary of US tech",
+   "url": "https://www.theregister.com/software/2026/12/08/libreoffice-downloads-and-donations-surge-as-europe-grows-wary-of-us-tech/5315394",
+   "points": 385,
+   "num_comments": 119,
+   "created_at": "2026-12-09T19:55:07Z",
+   "created_at_i": 1796846107
+  }
+ ]
+}

@@ -25,3 +25,7 @@ package-lock.json
 # Misc
 _sass/vendors
 assets/js/dist
+
+# 개발뉴스 로컬 실행
+__pycache__/
+dry-run-output/
